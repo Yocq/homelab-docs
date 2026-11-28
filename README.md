@@ -72,7 +72,7 @@ Instalación y configuración: [Proxmox base](docs/proxmox-base.md) · [VM Docke
 | [Pi-hole](services/pihole/) | VM Docker | DNS interno, filtrado, wildcard `*.yocolab` | LAN / Tailscale |
 | [Uptime Kuma](services/uptime-kuma/) | VM Docker | Monitoreo de disponibilidad | LAN / Tailscale |
 | [Portainer](docs/vm-docker.md#portainer) | VM Docker | Administración de Docker | LAN / Tailscale |
-| Nextcloud + MariaDB | VM Docker | Almacenamiento y colaboración | Internet (login + 2FA, WAF Chile) |
+| [Nextcloud + MariaDB](services/nextcloud/) | VM Docker | Almacenamiento y colaboración | Internet (login + 2FA, WAF Chile) |
 | Homepage | VM Docker | Panel de accesos | Internet (Access) |
 | [Nginx Proxy Manager](services/nginx-proxy-manager/) | LXC | Reverse proxy por nombre de host | LAN / Tailscale |
 | [Samba](services/samba/) | LXC | Recursos SMB para Windows y Nextcloud | LAN / Tailscale |
@@ -125,6 +125,7 @@ Casos reales encontrados durante el montaje, documentados como problema → diag
 └── services/              # un directorio por servicio: README, compose.yaml, .env.example
     ├── cloudflared/
     ├── nginx-proxy-manager/
+    ├── nextcloud/
     ├── pihole/
     ├── samba/
     ├── tailscale/
