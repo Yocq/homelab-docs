@@ -1,4 +1,5 @@
-# (las contraseñas reales se reemplazaron por marcadores).
+
+# Las contraseñas reales se reemplazaron por marcadores.
 version: "3.8"
 
 environment:
