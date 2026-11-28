@@ -1,0 +1,41 @@
+# (las contraseñas reales se reemplazaron por marcadores).
+version: "3.8"
+
+environment:
+  - CURLOPT_IPRESOLVE=4   # sin efecto: no pertenece a ningún servicio (ver README)
+
+services:
+  db:
+    image: mariadb:10.11
+    container_name: nextcloud-db
+    restart: always
+    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
+    volumes:
+      - /mnt/storage/appdata/nextcloud-db:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "<contraseña-root-mariadb>"
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: "<contraseña-mariadb>"
+    dns:
+      - 192.168.100.4
+      - 1.1.1.1
+
+  app:
+    image: nextcloud:latest
+    container_name: nextcloud-app
+    restart: always
+    ports:
+      - "8082:80"
+    volumes:
+      - /mnt/storage/appdata/nextcloud:/var/www/html
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: "<contraseña-mariadb>"
+    depends_on:
+      - db
+    dns:
+      - 192.168.100.4
+      - 1.1.1.1
