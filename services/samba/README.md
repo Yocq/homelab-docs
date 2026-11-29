@@ -137,7 +137,7 @@ Para un acceso más cómodo, la carpeta privada se asigna como unidad de red: **
 
 ## Integración con Nextcloud
 
-Nextcloud muestra estas mismas carpetas mediante su aplicación **External storage**, conectándose por SMB a `192.168.100.6`. Así los archivos son accesibles tanto desde el Explorador de Windows como desde la web y los clientes de Nextcloud. La configuración se documenta en la guía de Nextcloud.
+Nextcloud muestra estas mismas carpetas mediante su aplicación **External storage**, conectándose por SMB a `192.168.100.6`. Así los archivos son accesibles tanto desde el Explorador de Windows como desde la web y los clientes de Nextcloud. La configuración está en la [guía de Nextcloud](../nextcloud/almacenamiento-externo.md).
 
 ## Verificación
 
