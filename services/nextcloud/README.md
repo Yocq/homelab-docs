@@ -11,7 +11,7 @@ Plataforma de almacenamiento y colaboración autoalojada, similar en función a 
 | **Acceso público** | `https://nextcloud.yocolab.dev` (Cloudflare Tunnel → Nginx Proxy Manager) |
 | **Acceso en la LAN** | `http://192.168.100.4:8082` |
 
-Esta guía cubre el despliegue, la publicación y la seguridad. La integración con las carpetas de Samba se documenta por separado.
+Esta guía cubre el despliegue, la publicación y la seguridad. La integración con las carpetas de Samba está en [Almacenamiento externo](almacenamiento-externo.md).
 
 ## Arquitectura
 
