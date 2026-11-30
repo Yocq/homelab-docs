@@ -153,24 +153,7 @@ Desde Windows: `\\192.168.100.6` muestra `Shared` y `Media`, y se puede crear un
 
 ## Problemas conocidos
 
-### Windows no vuelve a pedir credenciales
-
-Después de un cambio en el servidor, Windows puede rechazar la conexión aunque el servidor funcione. La causa es que reutiliza la sesión SMB abierta (la conexión `IPC$`) y las credenciales en caché, y mientras esa sesión exista no vuelve a pedir usuario y contraseña. En PowerShell o CMD:
-
-```powershell
-net use                  # sesiones abiertas
-net use * /delete        # cierra todas para forzar una autenticación nueva
-```
-
-### Contraseña de Samba desincronizada
-
-Si el acceso falla con el usuario y la contraseña correctos, se puede volver a definir la contraseña en el contenedor:
-
-```bash
-smbpasswd -a jonathan    # vuelve a definir la contraseña en la base de Samba
-smbpasswd -e jonathan    # asegura que la cuenta esté habilitada
-systemctl restart smbd
-```
+- [Windows rechaza la conexión SMB después de un cambio en Samba](../../docs/troubleshooting/samba-credenciales-windows.md): sesiones abiertas y credenciales en caché del lado de Windows (`net use * /delete`) y, en el caso extremo, contraseña de Samba desincronizada (`smbpasswd -a` / `-e`).
 
 ## Limitaciones
 

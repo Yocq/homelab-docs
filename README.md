@@ -98,6 +98,8 @@ Casos reales encontrados durante el montaje, documentados como problema → diag
 - [Se pierde el acceso remoto: clave del subnet router de Tailscale expirada](docs/troubleshooting/tailscale-clave-expirada.md)
 - [Los clientes de Nextcloud no sincronizan con Cloudflare Access](docs/troubleshooting/nextcloud-clientes-cloudflare-access.md)
 - [Homepage responde "Host validation failed"](docs/troubleshooting/homepage-host-validation.md)
+- [Nextcloud responde "Acceso a través de un dominio del que no se confía"](docs/troubleshooting/nextcloud-trusted-domains.md)
+- [Windows rechaza la conexión SMB después de un cambio en Samba](docs/troubleshooting/samba-credenciales-windows.md)
 
 ## Roadmap
 

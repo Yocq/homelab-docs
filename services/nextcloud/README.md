@@ -157,6 +157,11 @@ docker compose up -d
 
 Nextcloud **no permite saltarse versiones mayores**: hay que pasar por cada una (por ejemplo, de 32 a 33 y después a 34). Con `latest`, un `pull` después de mucho tiempo puede caer en un salto de dos versiones, y la instancia no arranca. Antes de actualizar, conviene respaldar la VM y revisar a qué versión apunta `latest`.
 
+## Problemas conocidos
+
+- [Nextcloud responde "Acceso a través de un dominio del que no se confía"](../../docs/troubleshooting/nextcloud-trusted-domains.md)
+- [Los clientes de Nextcloud no sincronizan con Cloudflare Access](../../docs/troubleshooting/nextcloud-clientes-cloudflare-access.md)
+
 ## Limitaciones
 
 - **Sin respaldos:** no hay trabajo de respaldo de la VM Docker, y el único respaldo es de abril de 2026, anterior a la mayoría de los datos actuales.
