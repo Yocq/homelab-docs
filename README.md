@@ -73,7 +73,7 @@ Instalación y configuración: [Proxmox base](docs/proxmox-base.md) · [VM Docke
 | [Uptime Kuma](services/uptime-kuma/) | VM Docker | Monitoreo de disponibilidad | LAN / Tailscale |
 | [Portainer](docs/vm-docker.md#portainer) | VM Docker | Administración de Docker | LAN / Tailscale |
 | [Nextcloud + MariaDB](services/nextcloud/) | VM Docker | Almacenamiento y colaboración | Internet (login + 2FA, WAF Chile) |
-| Homepage | VM Docker | Panel de accesos | Internet (Access) |
+| [Homepage](services/homepage/) | VM Docker | Panel de accesos | Internet (Access) |
 | [Nginx Proxy Manager](services/nginx-proxy-manager/) | LXC | Reverse proxy por nombre de host | LAN / Tailscale |
 | [Samba](services/samba/) | LXC | Recursos SMB para Windows y Nextcloud | LAN / Tailscale |
 | [cloudflared](services/cloudflared/) | LXC sin privilegios | Conector del túnel de Cloudflare | — |
@@ -97,6 +97,7 @@ Casos reales encontrados durante el montaje, documentados como problema → diag
 - [Tailscale no inicia en un LXC sin privilegios (`/dev/net/tun`)](docs/troubleshooting/tailscale-dev-net-tun.md)
 - [Se pierde el acceso remoto: clave del subnet router de Tailscale expirada](docs/troubleshooting/tailscale-clave-expirada.md)
 - [Los clientes de Nextcloud no sincronizan con Cloudflare Access](docs/troubleshooting/nextcloud-clientes-cloudflare-access.md)
+- [Homepage responde "Host validation failed"](docs/troubleshooting/homepage-host-validation.md)
 
 ## Roadmap
 
@@ -124,6 +125,7 @@ Casos reales encontrados durante el montaje, documentados como problema → diag
 │   └── troubleshooting/   # casos documentados + plantilla
 └── services/              # un directorio por servicio: README, compose.yaml, .env.example
     ├── cloudflared/
+    ├── homepage/
     ├── nginx-proxy-manager/
     ├── nextcloud/
     ├── pihole/

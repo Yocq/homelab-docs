@@ -1,0 +1,13 @@
+# Compose tal como está desplegado en /opt/docker/homepage/docker-compose.yml
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    ports:
+      - 3000:3000
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: home.yocolab.dev,192.168.100.4:3000,localhost
+    volumes:
+      - ./config:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped
