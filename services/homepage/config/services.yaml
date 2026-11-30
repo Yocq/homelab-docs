@@ -1,0 +1,51 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/services/
+
+- Infrastructure:
+    - Proxmox:
+        href: https://192.168.100.2:8006
+        description: Virtualization Platform
+        icon: proxmox.png
+
+    - NginxProxyManager:
+        href: http://192.168.100.5:81
+        description: Reverse Proxy
+        icon: nginx-proxy-manager.png
+
+    - Portainer:
+        href: https://192.168.100.4:9443
+        description: Docker Management
+        icon: portainer.png
+
+- Network:
+    - Pi-hole:
+        href: http://192.168.100.4/admin
+        description: DNS Filtering
+        icon: pi-hole.png
+
+    - Tailscale:
+        href: https://login.tailscale.com/admin/machines
+        description: VPN Mesh
+        icon: tailscale.png
+
+    - Cloudflare:
+        href: https://dash.cloudflare.com
+        description: DNS & Tunnel
+        icon: cloudflare.png
+
+- Services:
+    - Nextcloud:
+        href: https://nextcloud.yocolab.dev
+        description: Private Clouds
+        icon: nextcloud.png
+
+    - Uptime Kuma:
+        href: http://192.168.100.4:3001
+        description: Monitoring
+        icon: uptime-kuma.png
+
+- Monitoring:
+    - Homepage Docs:
+        href: https://gethomepage.dev
+        icon: homepage.png

@@ -1,0 +1,28 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/settings/
+
+providers:
+  openweathermap: openweathermapapikey
+  weatherapi: weatherapiapikey
+
+title: YocoLab
+theme: dark
+color: slate
+
+layout:
+  Infrastructure:
+    style: row
+    columns: 3
+
+  Network:
+    style: row
+    columns: 3
+
+  Services:
+    style: row
+    columns: 3
+
+  Monitoring:
+    style: row
+    columns: 2
