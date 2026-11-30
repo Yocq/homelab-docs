@@ -62,8 +62,8 @@ Instalación y configuración: [Proxmox base](docs/proxmox-base.md) · [VM Docke
 | Equipo | Lenovo ThinkCentre M75q-1 (mini-PC) |
 | CPU | AMD Ryzen 3 3300GE, 4 núcleos / 8 hilos, AMD-V |
 | RAM | 24 GB DDR4-2666 |
-| SSD 1 TB | Proxmox, VM y LXC — pool ZFS `rpool` (un solo disco) |
-| HDD 2 TB | ext4 en `/mnt/storage`: ISOs, respaldos, plantillas y datos de usuario |
+| SSD 1 TB | Proxmox, VM y LXC — pool ZFS `rpool` (un solo disco). Incluye los datos de Nextcloud, dentro del disco de la VM Docker |
+| HDD 2 TB | ext4 en `/mnt/storage`: ISOs, plantillas, respaldos y carpetas compartidas de Samba |
 
 ## Servicios
 
@@ -85,7 +85,9 @@ Instalación y configuración: [Proxmox base](docs/proxmox-base.md) · [VM Docke
 - **Servicios de borde en LXC separados** (proxy, túnel, VPN). Siguen funcionando aunque la VM de aplicaciones se reinicie.
 - **Cloudflare Tunnel en lugar de abrir puertos.** Funciona bajo CGNAT, no expone la IP del hogar y permite agregar controles en el borde (Access, WAF) sin tocar el servidor.
 - **Tailscale para administrar, no el túnel.** Las interfaces de administración nunca quedan publicadas en Internet.
-- **SSD para cargas activas, HDD para datos y respaldos.** El SSD queda reservado para lo que necesita baja latencia.
+- **SSD para sistemas y aplicaciones, HDD para archivos compartidos, ISOs y respaldos.** El SSD queda reservado para lo que necesita baja latencia.
+
+> Los datos de Nextcloud viven en el disco de la VM Docker (SSD). Su ruta, `/mnt/storage/appdata`, es una carpeta local de la VM, no el HDD del host, aunque el nombre lo sugiera.
 
 ## Troubleshooting
 
@@ -100,6 +102,7 @@ Casos reales encontrados durante el montaje, documentados como problema → diag
 - [Homepage responde "Host validation failed"](docs/troubleshooting/homepage-host-validation.md)
 - [Nextcloud responde "Acceso a través de un dominio del que no se confía"](docs/troubleshooting/nextcloud-trusted-domains.md)
 - [Windows rechaza la conexión SMB después de un cambio en Samba](docs/troubleshooting/samba-credenciales-windows.md)
+- [Docker Compose trunca una contraseña que contiene `$`](docs/troubleshooting/compose-contrasena-truncada.md)
 
 ## Roadmap
 
@@ -110,8 +113,8 @@ Casos reales encontrados durante el montaje, documentados como problema → diag
 - [x] Acceso remoto: Cloudflare Tunnel (Access en Homepage, 2FA + WAF en Nextcloud) y Tailscale con subnet routing
 
 **Siguiente**
-- [ ] Respaldos de todos los LXC con política de retención
-- [ ] Copia de los datos de usuario fuera del HDD y prueba de restauración
+- [ ] Trabajo de respaldo programado para la VM y los LXC, con política de retención. Hoy no hay ninguno: el único respaldo es uno manual de la VM Docker, de abril de 2026.
+- [ ] Copia de los datos de usuario fuera del equipo y prueba de restauración
 - [ ] Alertas en Uptime Kuma en Telegram
 - [ ] Laboratorios de redes con Containerlab
 - [ ] Diagrama de arquitectura en Visio
@@ -125,7 +128,7 @@ Casos reales encontrados durante el montaje, documentados como problema → diag
 │   ├── proxmox-base.md    # instalación y configuración del hipervisor
 │   ├── vm-docker.md       # VM de contenedores, Docker y Portainer
 │   └── troubleshooting/   # casos documentados + plantilla
-└── services/              # un directorio por servicio: README, compose.yaml, .env.example
+└── services/              # un directorio por servicio: README y, si corresponde, compose.yaml
     ├── cloudflared/
     ├── homepage/
     ├── nginx-proxy-manager/
@@ -136,4 +139,4 @@ Casos reales encontrados durante el montaje, documentados como problema → diag
     └── uptime-kuma/
 ```
 
-> Credenciales, tokens y archivos `.env` no se versionan. Cada servicio incluirá un `.env.example` con las variables necesarias.
+> Credenciales, tokens y archivos `.env` no se versionan. Cuando un compose use secretos, el servicio incluye un `.env.example` con los nombres de las variables, sin valores.

@@ -222,6 +222,27 @@ Con `sparse`, el tamaño asignado a cada disco virtual es un límite, no espacio
 | 103 | LXC-Samba | LXC | 1 vCPU · 1 GB | 12 GB + `/mnt/storage` montado | **Privilegiado** |
 | 104 | LXC-Tailscale | LXC | 1 vCPU · 512 MB | 8 GB | Sin privilegios |
 
+### ISO de instalación desmontada en la VM 100
+
+Después de instalar Debian, la VM 100 seguía con la ISO conectada y con la unidad de CD en el orden de arranque:
+
+```
+boot: order=scsi0;ide2;net0
+ide2: backup-hdd:iso/debian-13.4.0-amd64-netinst.iso,media=cdrom,size=754M
+```
+
+La ISO vive en `backup-hdd`, el HDD. Si ese almacenamiento no está disponible (disco desmontado o con fallas), Proxmox no puede adjuntar la ISO y la VM no arranca, aunque su propio disco esté en el SSD y no la necesite. Se desmontó y se dejó solo el disco del sistema en el orden de arranque:
+
+```bash
+qm set 100 --ide2 none,media=cdrom
+qm set 100 --boot 'order=scsi0'
+qm config 100 | grep -E '^(boot|ide2)'
+# boot: order=scsi0
+# ide2: none,media=cdrom
+```
+
+La unidad de CD queda vacía, disponible para montar otra ISO si hace falta.
+
 ## Verificación general
 
 ```bash

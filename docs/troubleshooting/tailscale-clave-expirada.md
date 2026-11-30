@@ -15,8 +15,6 @@ Todo el acceso remoto al laboratorio (Proxmox, SSH, Samba, paneles de administra
 
 El acceso remoto dejó de funcionar: desde los dispositivos de la tailnet ya no se alcanzaban las IP de la LAN.
 
-<!-- TODO: completar con lo observado (mensaje en el cliente, estado del nodo en la consola) si se recuerda -->
-
 ## Diagnóstico
 
 Al revisar el LXC, la sesión de Tailscale del nodo había **expirado**. En la consola de Tailscale, un nodo en este estado aparece marcado como expirado en **Machines**.
@@ -41,8 +39,6 @@ En un equipo personal, la expiración obliga a revalidar de vez en cuando quién
 pct enter 104
 tailscale up --force-reauth --advertise-routes=192.168.100.0/24
 ```
-
-<!-- TODO: confirmar el comando exacto usado -->
 
 `--force-reauth` fuerza un nuevo inicio de sesión aunque el nodo tenga una sesión guardada, y entrega una URL de autenticación.
 

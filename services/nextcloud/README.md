@@ -161,6 +161,7 @@ Nextcloud **no permite saltarse versiones mayores**: hay que pasar por cada una 
 
 - [Nextcloud responde "Acceso a través de un dominio del que no se confía"](../../docs/troubleshooting/nextcloud-trusted-domains.md)
 - [Los clientes de Nextcloud no sincronizan con Cloudflare Access](../../docs/troubleshooting/nextcloud-clientes-cloudflare-access.md)
+- [Docker Compose trunca una contraseña que contiene `$`](../../docs/troubleshooting/compose-contrasena-truncada.md)
 
 ## Limitaciones
 
@@ -168,7 +169,7 @@ Nextcloud **no permite saltarse versiones mayores**: hay que pasar por cada una 
 - **`trusted_proxies` sin configurar:** Nextcloud no reconoce al proxy, así que no lee la IP real del cliente desde la cabecera `X-Forwarded-For`. Ve todas las solicitudes como si vinieran de la misma IP interna. Por eso la protección contra fuerza bruta castiga a todos juntos (unos pocos intentos de un atacante pueden ralentizar también el inicio de sesión legítimo), y los registros no sirven para saber desde dónde se conectó alguien.
 - **Tareas en segundo plano en modo AJAX:** `backgroundjobs_mode` no está definido, así que Nextcloud usa el modo por defecto, AJAX, que solo ejecuta tareas cuando alguien abre la interfaz web. Las tareas de mantenimiento (limpieza, avisos, indexación) se atrasan si nadie entra por el navegador. La documentación de Nextcloud recomienda Cron.
 - **Imagen `latest`:** riesgo de saltar versiones mayores en una actualización (ver [Actualización](#actualización)).
-- **Contraseñas en el compose:** están escritas en `docker-compose.yml`, no en un `.env` con permisos restringidos.
+- **Contraseñas en el compose:** están escritas en `docker-compose.yml`, no en un `.env` con permisos restringidos. Un `$` dentro de una contraseña debe escribirse `$$` (ver [el caso](../../docs/troubleshooting/compose-contrasena-truncada.md)).
 - **Espacio limitado al disco de la VM:** unos 28 GB libres.
 - **Paso por un contenedor privilegiado:** la ruta pública entra por Nginx Proxy Manager, que corre en un LXC privilegiado.
 - **Expuesto a Internet sin Access:** la página de inicio de sesión y la API son alcanzables desde Chile; ver las limitaciones del [caso de Access](../../docs/troubleshooting/nextcloud-clientes-cloudflare-access.md#limitaciones).
