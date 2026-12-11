@@ -14,12 +14,12 @@ Despliegue en el homelab del receptor de [salud-pipeline](https://github.com/Yoc
 
 ## Apps en el teléfono
 
-| App | Versión usada | Costo |
+| App | Versión en uso | Costo (Chile, dic 2026) |
 |---|---|---|
-| HC Webhook (`com.hcwebhook.app`) | Canal **estable**, desde Google Play | CLP 5.100, pago único |
-| Health Sync (`nl.appyhapps.healthsync`) | Google Play | CLP 4.200 |
+| [HC Webhook](https://github.com/mcnaveen/health-connect-webhook) (`com.hcwebhook.app`) | Canal estable, de Google Play | CLP 5.100, compra única |
+| Health Sync (`nl.appyhapps.healthsync`) | Licencia única, de Google Play | CLP 4.200 |
 
-Si algún día el receptor deja de reconocer campos después de actualizar HC Webhook, lo primero que hay que revisar es si cambió el formato del payload. Los payloads crudos quedan guardados, así que esos datos se pueden reprocesar.
+Uso el canal estable de HC Webhook y no la beta de GitHub. Si después de una actualización de la app el receptor deja de reconocer campos, lo primero que hay que revisar es si cambió el formato del payload. Los payloads crudos quedan guardados, así que esos datos se pueden reprocesar.
 
 ## Archivos
 
