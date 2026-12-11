@@ -32,15 +32,6 @@ services/receptor-salud/
 
 En la VM, junto al compose están `Dockerfile`, `app/receiver.py` y `.env.example`, copiados desde `receptor/` de salud-pipeline. `.env` y `data/` no se versionan en ningún repo.
 
-## Apps en el teléfono
-
-| App | Versión en uso | Costo (Chile, dic 2026) |
-|---|---|---|
-| [HC Webhook](https://github.com/mcnaveen/health-connect-webhook) | Estable, de Google Play | CLP 5.100, compra única |
-| Health Sync | Licencia única | CLP 4.200 |
-
-Uso el canal estable de HC Webhook y no la beta de GitHub. Si después de una actualización de la app el receptor deja de reconocer campos, lo primero que hay que revisar es si cambió el formato del payload.
-
 ## Red
 
 - El teléfono llega por la Wi‑Fi de la casa o, fuera de ella, por **Tailscale** a través del subnet router (CT 104). En los logs, esas peticiones aparecen con origen `192.168.100.7`.
