@@ -27,6 +27,7 @@ flowchart LR
             kuma[Uptime Kuma]
             port[Portainer]
             pihole[Pi-hole]
+            salud["Receptor de salud<br/>:8095"]
         end
     end
 
@@ -38,6 +39,7 @@ flowchart LR
     clientes -.->|"*.yocolab"| npm
     npm -.-> kuma & port & pihole
     clientes -.->|DNS| pihole
+    clientes -.->|webhook| salud
     ts -.-> tsr -.->|acceso a la LAN| clientes
 ```
 
@@ -74,6 +76,7 @@ Instalación y configuración: [Proxmox base](docs/proxmox-base.md) · [VM Docke
 | [Portainer](docs/vm-docker.md#portainer) | VM Docker | Administración de Docker | LAN / Tailscale |
 | [Nextcloud + MariaDB](services/nextcloud/) | VM Docker | Almacenamiento y colaboración | Internet (login + 2FA, WAF Chile) |
 | [Homepage](services/homepage/) | VM Docker | Panel de accesos | Internet (Access) |
+| [Receptor de salud](services/receptor-salud/) | VM Docker | Recibe los datos de Health Connect por webhook y los guarda en SQLite. Código propio en [salud-pipeline](https://github.com/Yocq/salud-pipeline) | LAN / Tailscale |
 | [Nginx Proxy Manager](services/nginx-proxy-manager/) | LXC | Reverse proxy por nombre de host | LAN / Tailscale |
 | [Samba](services/samba/) | LXC | Recursos SMB para Windows y Nextcloud | LAN / Tailscale |
 | [cloudflared](services/cloudflared/) | LXC sin privilegios | Conector del túnel de Cloudflare | — |
@@ -86,6 +89,7 @@ Instalación y configuración: [Proxmox base](docs/proxmox-base.md) · [VM Docke
 - **Cloudflare Tunnel en lugar de abrir puertos.** Funciona bajo CGNAT, no expone la IP del hogar y permite agregar controles en el borde (Access, WAF) sin tocar el servidor.
 - **Tailscale para administrar, no el túnel.** Las interfaces de administración nunca quedan publicadas en Internet.
 - **SSD para sistemas y aplicaciones, HDD para archivos compartidos, ISOs y respaldos.** El SSD queda reservado para lo que necesita baja latencia.
+- **El código propio va en su propio repo.** Este repo documenta cómo se despliega cada servicio. Las aplicaciones que escribo, como el receptor de salud, guardan su código y su diseño en un repo aparte, igual que los servicios de terceros.
 
 > Los datos de Nextcloud viven en el disco de la VM Docker (SSD). Su ruta, `/mnt/storage/appdata`, es una carpeta local de la VM, no el HDD del host, aunque el nombre lo sugiera.
 
@@ -111,6 +115,7 @@ Casos reales encontrados durante el montaje, documentados como problema → diag
 - [x] VM Docker con Pi-hole, Uptime Kuma, Portainer, Nextcloud y Homepage
 - [x] Reverse proxy con resolución wildcard en Pi-hole
 - [x] Acceso remoto: Cloudflare Tunnel (Access en Homepage, 2FA + WAF en Nextcloud) y Tailscale con subnet routing
+- [x] Receptor de datos de salud (Health Connect → webhook → SQLite) con respaldo diario de la base
 
 **Siguiente**
 - [ ] Trabajo de respaldo programado para la VM y los LXC, con política de retención. Hoy no hay ninguno: el único respaldo es uno manual de la VM Docker, de abril de 2026.
@@ -134,9 +139,10 @@ Casos reales encontrados durante el montaje, documentados como problema → diag
     ├── nginx-proxy-manager/
     ├── nextcloud/
     ├── pihole/
+    ├── receptor-salud/
     ├── samba/
     ├── tailscale/
     └── uptime-kuma/
 ```
 
-> Credenciales, tokens y archivos `.env` no se versionan. Cuando un compose use secretos, el servicio incluye un `.env.example` con los nombres de las variables, sin valores.
+> Credenciales, tokens y archivos `.env` no se versionan. Cuando un compose use secretos, el servicio incluye un `.env.example` con los nombres de las variables, sin valores. En los servicios de código propio, el `.env.example` está en el repo de la aplicación.

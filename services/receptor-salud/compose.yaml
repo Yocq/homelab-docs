@@ -1,0 +1,19 @@
+services:
+  receptor-salud:
+    build: .
+    container_name: receptor-salud
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_PATH: /data/health.db
+      PORT: "8080"
+    # Publicado solo en la IP LAN de la VM. NO se agrega al túnel de Cloudflare.
+    ports:
+      - "192.168.100.4:8095:8080"
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=3)"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
