@@ -32,7 +32,7 @@ sequenceDiagram
     N-->>C: respuesta
 ```
 
-1. **DNS:** Pi-hole responde la IP **del proxy**, no la del servicio. Un registro comodín (`address=/*.yocolab/192.168.100.5`) hace que cualquier nombre `.yocolab` apunte al proxy ([guía de Pi-hole](../pihole/README.md#4-registros-dns-locales)).
+1. **DNS:** Pi-hole responde la IP **del proxy**, no la del servicio. Un registro comodín (`address=/*.yocolab/192.168.100.5`) hace que cualquier nombre `.yocolab` apunte al proxy ([guía de Pi-hole](../pihole/README.md#6-registros-dns-locales)).
 2. **Proxy:** NPM lee el encabezado `Host` de la solicitud y la reenvía al destino configurado para ese nombre.
 
 Sin el paso 1, el proxy puede estar bien configurado y aun así el navegador responde que el servidor no existe: el nombre nunca llega al proxy. Eso pasó en el primer proxy host, antes de crear el registro DNS.

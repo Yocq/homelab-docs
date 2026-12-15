@@ -142,7 +142,7 @@ docker compose up -d
 |---|---|---|
 | Plataforma | Contenedor Docker en la VM Docker | LXC Debian **sin privilegios** |
 | Instalación | Imagen `pihole/pihole` | Instalador oficial nativo, **sin Docker dentro del LXC** |
-| IP | `192.168.100.4` (la de la VM) | IP fija propia <!-- TODO: definir IP --> |
+| IP | `192.168.100.4` (la de la VM) | IP fija propia (por definir) |
 | Modo de escucha | *Permit all origins* (necesario por la red bridge) | `LOCAL`: el LXC está en la LAN y ve la red real |
 | Recursos | Compartidos con la VM | 1 vCPU, 512 MB RAM |
 
