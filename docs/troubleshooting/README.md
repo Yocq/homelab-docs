@@ -36,5 +36,3 @@ Casos reales del laboratorio. Cada uno sigue el mismo orden: síntoma → diagn�
 | Síntoma | Componente | Estado |
 |---|---|---|
 | [Windows rechaza la conexión SMB después de un cambio en Samba](samba-credenciales-windows.md) | Samba, Windows | Resuelto |
-
-Para agregar un caso, copia [`_plantilla.md`](_plantilla.md) y súmalo a esta lista.
