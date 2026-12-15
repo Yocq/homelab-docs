@@ -76,8 +76,6 @@ Un monitor que nunca se probó en rojo no demuestra que sepa detectar una caída
 
 `ECONNREFUSED` significa que la VM respondió, pero que ningún proceso escuchaba en el puerto 8081. Ese error distingue "el servicio se detuvo" de "el host no responde", que se vería como un timeout.
 
-<!-- TODO: agregar capturas img/monitor-pihole-down.png y img/monitor-pihole-up.png -->
-
 El monitor DNS se validó con la respuesta real: estado **Funcional**, latencia de alrededor de 1 ms en la LAN y varios registros A devueltos para `google.com`. Eso confirma el ciclo completo: Pi-hole recibe la consulta, la reenvía al servidor upstream y devuelve la respuesta.
 
 ## Actualización

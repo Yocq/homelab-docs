@@ -28,7 +28,7 @@ tailscale up
 # failed to connect to local tailscaled ...
 ```
 
-<!-- TODO: reemplazar por el mensaje exacto si se vuelve a reproducir -->
+El mensaje es aproximado: no se guardó la salida exacta.
 
 ```bash
 systemctl status tailscaled

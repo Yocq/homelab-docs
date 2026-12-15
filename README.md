@@ -4,6 +4,18 @@ Laboratorio de infraestructura doméstico sobre **Proxmox VE**, operado como un 
 
 > Es un entorno de laboratorio, no de producción. Las decisiones priorizan aprender y documentar con un presupuesto bajo, y cada una explica sus limitaciones.
 
+## Por dónde empezar
+
+| Si quieres… | Ve a |
+|---|---|
+| Entender el laboratorio en general | [Arquitectura](#arquitectura) y [decisiones de diseño](#decisiones-de-diseño) |
+| Montar algo parecido desde cero | [Proxmox base](docs/proxmox-base.md) → [VM Docker](docs/vm-docker.md) → la guía del servicio que necesites |
+| Desplegar un servicio puntual | [Servicios](#servicios) |
+| Resolver un error | [Índice de troubleshooting](docs/troubleshooting/) |
+| Saber qué falta | [Roadmap](#roadmap) y la sección *Limitaciones* de cada guía |
+
+Las IP, rutas y dominios son los de este laboratorio: si reutilizas una guía, cámbialos por los tuyos.
+
 ---
 
 ## Arquitectura
@@ -44,9 +56,6 @@ flowchart LR
 ```
 
 Líneas continuas: tráfico que entra desde Internet por el túnel. Líneas punteadas: uso desde la LAN o por Tailscale.
-
-> [!NOTE]
-> Este diagrama se reemplazará por uno hecho en Visio.
 
 **Dos caminos de entrada, con propósitos distintos:**
 
@@ -97,16 +106,13 @@ Instalación y configuración: [Proxmox base](docs/proxmox-base.md) · [VM Docke
 
 Casos reales encontrados durante el montaje, documentados como problema → diagnóstico → causa → solución.
 
+Por ejemplo:
+
 - [Docker no puede montar overlay dentro de un LXC](docs/troubleshooting/docker-overlay-en-lxc.md)
-- [La contraseña definida en el compose no funciona en Pi-hole](docs/troubleshooting/pihole-contrasena-web.md)
-- [Pi-hole ignora las consultas DNS de la LAN ("non-local network")](docs/troubleshooting/pihole-non-local-network.md)
-- [Tailscale no inicia en un LXC sin privilegios (`/dev/net/tun`)](docs/troubleshooting/tailscale-dev-net-tun.md)
-- [Se pierde el acceso remoto: clave del subnet router de Tailscale expirada](docs/troubleshooting/tailscale-clave-expirada.md)
+- [Pi-hole ignora las consultas DNS de la LAN](docs/troubleshooting/pihole-non-local-network.md)
 - [Los clientes de Nextcloud no sincronizan con Cloudflare Access](docs/troubleshooting/nextcloud-clientes-cloudflare-access.md)
-- [Homepage responde "Host validation failed"](docs/troubleshooting/homepage-host-validation.md)
-- [Nextcloud responde "Acceso a través de un dominio del que no se confía"](docs/troubleshooting/nextcloud-trusted-domains.md)
-- [Windows rechaza la conexión SMB después de un cambio en Samba](docs/troubleshooting/samba-credenciales-windows.md)
-- [Docker Compose trunca una contraseña que contiene `$`](docs/troubleshooting/compose-contrasena-truncada.md)
+
+**[Ver todos los casos](docs/troubleshooting/)**
 
 ## Roadmap
 
@@ -132,7 +138,7 @@ Casos reales encontrados durante el montaje, documentados como problema → diag
 ├── docs/
 │   ├── proxmox-base.md    # instalación y configuración del hipervisor
 │   ├── vm-docker.md       # VM de contenedores, Docker y Portainer
-│   └── troubleshooting/   # casos documentados + plantilla
+│   └── troubleshooting/   # índice de casos + plantilla
 └── services/              # un directorio por servicio: README y, si corresponde, compose.yaml
     ├── cloudflared/
     ├── homepage/
